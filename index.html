@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 — For Zaiba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- Corner purple/pink blossom SVG accents -->
+  <svg class="blossom blossom-tl" viewBox="0 0 220 220" aria-hidden="true">
+    <path d="M0 0 C55 12, 95 42, 130 92" stroke="#2a0d4d" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M55 24 C76 58, 94 98, 96 142" stroke="#2a0d4d" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="48" cy="18" r="14" fill="#e879f9" opacity="0.85"/>
+    <circle cx="88" cy="46" r="16" fill="#f472b6" opacity="0.85"/>
+    <circle cx="118" cy="82" r="12" fill="#d8b4fe" opacity="0.9"/>
+    <circle cx="76" cy="96" r="11" fill="#f0abfc" opacity="0.8"/>
+  </svg>
+
+  <svg class="blossom blossom-br" viewBox="0 0 220 220" aria-hidden="true">
+    <path d="M220 220 C165 208, 125 178, 90 128" stroke="#2a0d4d" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M165 196 C144 162, 126 122, 124 78" stroke="#2a0d4d" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="172" cy="202" r="14" fill="#e879f9" opacity="0.85"/>
+    <circle cx="132" cy="174" r="16" fill="#f472b6" opacity="0.85"/>
+    <circle cx="102" cy="138" r="12" fill="#d8b4fe" opacity="0.9"/>
+    <circle cx="144" cy="124" r="11" fill="#f0abfc" opacity="0.8"/>
+  </svg>
+
+  <main class="app">
+    <!-- 1. Lock Screen -->
+    <section id="screen-lock" class="screen active card-glass">
+      <div class="badge">🔐</div>
+      <h1>Enter Password 💜</h1>
+      <p class="subtitle letter-prose">A secret New Year gift for <strong>Zaiba</strong></p>
+      <div class="input-wrap">
+        <input id="passwordInput" type="password" placeholder="Enter your secret password" autocomplete="off" />
+        <button id="togglePass" type="button" aria-label="Show password">👁</button>
+      </div>
+      <button id="unlockBtn" class="btn primary" type="button">Unlock 💜</button>
+      <p id="lockError" class="error-msg"></p>
+    </section>
+
+    <!-- 2. Countdown -->
+    <section id="screen-countdown" class="screen card-glass">
+      <h2 class="script-title">Welcome to Our New Year Celebration</h2>
+      <p class="subtitle letter-prose">Thank you for always staying by my side, Zaiba. Let’s step into 2027 with prayers &amp; smiles.</p>
+      <div class="ring"><span id="countdownNum">7</span></div>
+      <button id="startBtn" class="btn primary hidden" type="button">Let’s Begin ✨</button>
+    </section>
+
+    <!-- 3. Memories of 2026 -->
+    <section id="screen-memories" class="screen">
+      <h2 class="script-title">Memories of 2026</h2>
+      <p class="subtitle letter-prose">Tap any card to relive the moments</p>
+      <div id="memoriesGrid" class="grid-2"></div>
+      <button class="btn primary full" data-next="screen-wheel" type="button">Next 💜</button>
+    </section>
+
+    <!-- 4. Spin the Wheel -->
+    <section id="screen-wheel" class="screen">
+      <h2 class="script-title">Spin the Friendship Wheel</h2>
+      <p class="subtitle letter-prose">See what fun surprise 2027 has for Zaiba!</p>
+      <div class="wheel-wrap">
+        <div class="pointer">▼</div>
+        <canvas id="wheelCanvas" width="300" height="300"></canvas>
+      </div>
+      <div class="row-btns">
+        <button id="spinBtn" class="btn primary" type="button">Spin 🎡</button>
+        <button class="btn secondary" data-next="screen-letter" type="button">Next 💜</button>
+      </div>
+    </section>
+
+    <!-- 5. Letter -->
+    <section id="screen-letter" class="screen">
+      <h2 class="script-title">A Letter for You 💌</h2>
+      <p class="subtitle letter-prose">Best wishes, gratitude &amp; prayers for my best friend</p>
+
+      <div class="envelope-stage">
+        <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Open letter">
+          <div class="env-back"></div>
+          <div class="env-flap"></div>
+          <div class="env-front"></div>
+          <div class="env-seal" aria-hidden="true"><span>🤍</span></div>
+        </div>
+        <p id="tapHint" class="tap-hint letter-prose">Tap the envelope</p>
+      </div>
+
+      <div id="letterOverlay" class="letter-overlay hidden" role="dialog" aria-modal="true" aria-label="Letter for Zaiba">
+        <div class="letter-sheet">
+          <button id="closeLetterBtn" class="letter-close" type="button" aria-label="Close letter">✕</button>
+          <p class="letter-heading">Dearest Zaiba,</p>
+          <p class="letter-prose">I never imagined that one random message would bring my best friend into my life. Thank you for always understanding me, valuing me, and staying by my side through busy days, tough moments, and endless laughs.</p>
+          <p class="letter-prose">Playing games with you is always my favorite escape, and talking to you never fails to lift my mood. Having a friend like you is a real blessing, and I truly hope our friendship remains long-lasting.</p>
+          <p class="letter-prose">As 2026 wraps up, I pray Allah grants you peace, health, success in everything you strive for, and every happiness your heart quietly wishes for. May your home always be full of barakah and warmth in 2027.</p>
+          <p class="letter-sign">Always rooting for you,<br />Your Best Friend</p>
+        </div>
+      </div>
+
+      <button class="btn primary full" data-next="screen-promises" type="button">Next 💜</button>
+    </section>
+
+    <!-- 6. Wishes & Promises -->
+    <section id="screen-promises" class="screen">
+      <h2 class="script-title">My Prayers &amp; Promises for 2027</h2>
+      <div id="promisesList" class="stack"></div>
+      <div class="row-btns">
+        <button id="revealPromiseBtn" class="btn primary" type="button">Reveal a Wish ✨</button>
+        <button class="btn secondary" data-next="screen-finale" type="button">Next 💜</button>
+      </div>
+    </section>
+
+    <!-- 7. Bouquet & Wishes -->
+    <section id="screen-finale" class="screen card-glass">
+      <h2 class="script-title">Happy New Year 2027 💜</h2>
+      <p class="subtitle letter-prose">May 2027 bring you answered prayers, calm mornings, big achievements, and friendships that never fade.</p>
+      <div class="bouquet" aria-hidden="true">💐🪻✨</div>
+      <button class="btn primary" data-next="screen-fireworks" type="button">One Last Surprise 🎉</button>
+    </section>
+
+    <!-- 8. Fireworks Finale -->
+    <section id="screen-fireworks" class="screen card-glass">
+      <h2 class="script-title">2027 ✨</h2>
+      <p class="subtitle letter-prose">Happy New Year, Zaiba! Thank you for always being my comfort zone and peace.</p>
+      <button id="replayBtn" class="btn primary" type="button">Replay 🔁</button>
+    </section>
+  </main>
+
+  <!-- Memory Modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <img id="modalImg" src="" alt="" />
+      <p id="modalCaption" class="letter-prose"></p>
+      <button id="closeModal" class="btn primary" type="button">Close 💜</button>
+    </div>
+  </div>
+
+  <!-- Wheel Result Modal -->
+  <div id="wheelModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="wheel-emoji">🎉</div>
+      <h3 id="wheelTitle" class="script-title"></h3>
+      <p id="wheelDesc" class="letter-prose"></p>
+      <button id="spinAgainBtn" class="btn primary" type="button">Spin Again 🎡</button>
+      <button id="closeWheelModal" class="btn secondary" type="button">Close 💜</button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
